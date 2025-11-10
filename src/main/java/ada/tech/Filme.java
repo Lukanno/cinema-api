@@ -4,7 +4,7 @@ import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
-import com.fasterxml.jackson.annotation.JsonManagedReference; // Novo import
+import com.fasterxml.jackson.annotation.JsonManagedReference; 
 
 @Entity
 @Table(name = "filme")
