@@ -1,7 +1,9 @@
 package ada.tech;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -9,20 +11,19 @@ import jakarta.persistence.Table;
 @Table(name = "spoken_language")
 public class IdiomaFilme extends PanacheEntity {
 
-    // --- ATRIBUTOS PRIVADOS ---
+    @JoinColumn(name = "filme_id")
     @ManyToOne
+    @JsonBackReference
     private Filme filme;
 
-    // Nome em inglês do idioma (Ex: "English", "Spanish")
     private String englishName;
 
-    // Código ISO 639-1 (Ex: "en", "es"). Usamos @Column para garantir o nome correto da coluna
+    // Código ISO 639-1 (Ex: en, pt)
     private String iso639_1;
 
-    // Nome nativo (Ex: "English", "Español")
+    // Nome original
     private String name;
 
-    // --- CONSTRUTORES ---
 
     public IdiomaFilme() {
     }
@@ -33,7 +34,6 @@ public class IdiomaFilme extends PanacheEntity {
         this.name = name;
     }
 
-    // --- GETTERS E SETTERS ---
     public Filme getFilme() {
         return filme;
     }

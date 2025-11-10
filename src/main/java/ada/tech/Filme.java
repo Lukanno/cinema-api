@@ -4,6 +4,7 @@ import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonManagedReference; // Novo import
 
 @Entity
 @Table(name = "filme")
@@ -19,6 +20,7 @@ public class Filme extends PanacheEntity {
 
     private String releaseDate;
 
+    @JsonManagedReference
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "filme")
     private List<Genero> generos = new ArrayList<>();
 

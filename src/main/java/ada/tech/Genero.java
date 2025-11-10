@@ -2,29 +2,26 @@ package ada.tech;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonBackReference; // Novo import
 
 @Entity
 @Table(name = "genero")
 public class Genero extends PanacheEntity {
 
-    // O ID do banco de dados (chave primária) é herdado de PanacheEntity
-
-    // ID original do The Movie DB (TMDB).
-    // Usamos 'tmdbId' para evitar conflito com o 'id' herdado de PanacheEntity
     private Integer tmdbId;
-
+    @JoinColumn(name = "filme_id") // Coluna que liga ao filme
+    @JsonBackReference
     @ManyToOne
     private Filme filme;
 
-    // Nome do gênero (Ex: "Horror", "Thriller")
+    // Nome do gênero
     private String name;
 
-    // --- CONSTRUTORES ---
 
     public Genero() {
-        // Construtor vazio necessário para o JPA/Hibernate
     }
 
     public Genero(Integer tmdbId, String name) {
@@ -39,7 +36,6 @@ public class Genero extends PanacheEntity {
     public void setFilme(Filme filme) {
         this.filme = filme;
     }
-// --- GETTERS E SETTERS ---
 
     public Integer getTmdbId() {
         return tmdbId;
